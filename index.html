@@ -5,309 +5,110 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Call Bridge Scorer — 30 পয়েন্ট গেম (8 → 13)</title>
   <style>
-    :root{
-      --bg:#0f172a;        /* slate-900 */
-      --panel:#111827;     /* gray-900 */
-      --muted:#1f2937;     /* gray-800 */
-      --text:#e5e7eb;      /* gray-200 */
-      --sub:#9ca3af;       /* gray-400 */
-      --brand:#22d3ee;     /* cyan-400 */
-      --accent:#34d399;    /* emerald-400 */
-      --danger:#fb7185;    /* rose-400 */
-      --warn:#f59e0b;      /* amber-500 */
-      --ok:#10b981;        /* emerald-500 */
-    }
-    *{box-sizing:border-box}
-    body{
-      margin:0; font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
-      background:linear-gradient(120deg,#0b1226,#0f172a 30%,#0b1226 70%);
-      color:var(--text);
-    }
-    .wrap{max-width:1100px; margin:24px auto; padding:16px}
-    .card{
-      background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));
-      border:1px solid rgba(255,255,255,0.06);
-      border-radius:18px; padding:18px; box-shadow:0 10px 30px rgba(0,0,0,.25);
-      backdrop-filter: blur(6px);
-    }
-    .row{display:flex; gap:12px; flex-wrap:wrap}
-    .col{flex:1 1 240px}
-    h1{margin:.2em 0 .6em; font-size:clamp(22px,3.5vw,34px)}
-    h2{margin:.2em 0 .6em; font-size:clamp(18px,2.8vw,24px); color:var(--brand)}
-    p,h3{margin:.4em 0}
-    input[type="text"], input[type="number"], select{
-      width:100%; padding:10px 12px; border-radius:12px; border:1px solid rgba(255,255,255,.08);
-      background:var(--muted); color:var(--text); outline:none;
-    }
-    input[type="number"]{ text-align:center }
-    label{display:block; font-size:14px; color:var(--sub); margin-bottom:6px}
-    .btn{cursor:pointer; padding:10px 16px; border-radius:12px; border:1px solid rgba(255,255,255,.12);
-      background:var(--brand); color:#001018; font-weight:700; letter-spacing:.3px; transition:.2s}
-    .btn:hover{ transform: translateY(-1px); filter:saturate(1.2) }
-    .btn.alt{ background:transparent; color:var(--text) }
-    .btn.warn{ background:var(--warn); color:#1d1600 }
-    .btn.danger{ background:var(--danger); color:#2a0008 }
-    .grid{display:grid; gap:10px}
-    .grid.round{grid-template-columns: 100px repeat(4, 1fr) 120px}
-    .grid.header{font-weight:700; color:var(--sub)}
-    .cell{padding:10px 12px; background:var(--panel); border:1px solid rgba(255,255,255,.06); border-radius:12px}
-    .cell.inp{padding:6px}
-    .hint{font-size:13px; color:var(--sub)}
-    .badge{display:inline-block; padding:4px 8px; border-radius:999px; font-size:12px; border:1px solid rgba(255,255,255,.1)}
-    .leader{outline:2px solid var(--accent); box-shadow:0 0 0 4px rgba(52,211,153,.15)}
-    table{width:100%; border-collapse:separate; border-spacing:0 8px}
-    th,td{padding:10px 12px; background:var(--panel); border:1px solid rgba(255,255,255,.06)}
-    th:first-child,td:first-child{border-top-left-radius:12px; border-bottom-left-radius:12px}
-    th:last-child,td:last-child{border-top-right-radius:12px; border-bottom-right-radius:12px}
-    .center{text-align:center}
-    .right{text-align:right}
-    .winner{font-weight:800; color:var(--ok)}
-    .footer{margin-top:18px; display:flex; gap:10px; align-items:center; flex-wrap:wrap}
-    .note{font-size:12px; color:var(--sub)}
+    body{font-family:sans-serif;background:#0f172a;color:#e5e7eb;margin:0;padding:20px}
+    .card{background:#111827;padding:15px;border-radius:10px;margin-bottom:15px}
+    input{padding:5px;border-radius:5px;border:1px solid #333;background:#1f2937;color:#e5e7eb;width:100%}
+    button{padding:8px 14px;border:none;border-radius:6px;margin:5px;cursor:pointer}
+    .btn{background:#22d3ee;color:#000}
+    .btn:hover{opacity:.9}
+    table{width:100%;border-collapse:collapse;margin-top:10px}
+    th,td{border:1px solid #333;padding:6px;text-align:center}
+    .winner{color:#10b981;font-weight:bold}
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <h1>Call Bridge Scorer <span class="badge">30 পয়েন্টে গেম</span> <span class="badge">8 → 13 নিয়ম</span></h1>
-
-    <!-- Setup -->
-    <div id="setup" class="card">
-      <h2>প্লেয়ার সেটআপ</h2>
-      <div class="row">
-        <div class="col">
-          <label>Player 1</label>
-          <input id="p1" type="text" value="Player 1"/>
-        </div>
-        <div class="col">
-          <label>Player 2</label>
-          <input id="p2" type="text" value="Player 2"/>
-        </div>
-        <div class="col">
-          <label>Player 3</label>
-          <input id="p3" type="text" value="Player 3"/>
-        </div>
-        <div class="col">
-          <label>Player 4</label>
-          <input id="p4" type="text" value="Player 4"/>
-        </div>
-      </div>
-      <div class="footer">
-        <button class="btn" id="startBtn">Start Game</button>
-        <span class="note">নিয়ম: যে কেউ <b>8 কল দিলে</b> তা <b>13 হিসেবে গণ্য</b> হবে। যে <b>কল পূরণ</b> করবে সে <b>কল-এর সমান পয়েন্ট</b> পাবে, না পারলে <b>ঋণাত্মক</b> (মাইনাস) সেই কল কাটা হবে। প্রথমে <b>30</b> পয়েন্টে পৌঁছালে সে জিতবে।</span>
-      </div>
-    </div>
-
-    <!-- Game Panel -->
-    <div id="game" class="card" style="display:none">
-      <h2>রাউন্ড ইনপুট</h2>
-      <div class="hint">প্রতি রাউন্ডে চারজনের মোট ট্রিক অবশ্যই <b>13</b> হতে হবে।
-        <br>কল মাইনাস দেওয়া যাবে (যেমন: -1), তবে <b>8 কল দিলে স্বয়ংক্রিয়ভাবে 13</b> ধরা হবে (স্কোরিংয়ের জন্য)।
-      </div>
-
-      <div class="grid header round" style="margin-top:12px">
-        <div class="cell">Field</div>
-        <div class="cell" id="hP1">Player 1</div>
-        <div class="cell" id="hP2">Player 2</div>
-        <div class="cell" id="hP3">Player 3</div>
-        <div class="cell" id="hP4">Player 4</div>
-        <div class="cell center">Actions</div>
-      </div>
-      <div class="grid round">
-        <div class="cell">Call</div>
-        <div class="cell inp"><input id="c1" type="number" step="1" value="0"/></div>
-        <div class="cell inp"><input id="c2" type="number" step="1" value="0"/></div>
-        <div class="cell inp"><input id="c3" type="number" step="1" value="0"/></div>
-        <div class="cell inp"><input id="c4" type="number" step="1" value="0"/></div>
-        <div class="cell center" rowspan="2">
-          <button class="btn" id="addRound">Add Round</button>
-        </div>
-      </div>
-      <div class="grid round" style="margin-top:8px">
-        <div class="cell">Tricks</div>
-        <div class="cell inp"><input id="t1" type="number" min="0" max="13" value="0"/></div>
-        <div class="cell inp"><input id="t2" type="number" min="0" max="13" value="0"/></div>
-        <div class="cell inp"><input id="t3" type="number" min="0" max="13" value="0"/></div>
-        <div class="cell inp"><input id="t4" type="number" min="0" max="13" value="0"/></div>
-        <div></div>
-      </div>
-
-      <div class="footer">
-        <button class="btn alt" id="resetInputs">Reset Inputs</button>
-        <button class="btn warn" id="undoBtn">Undo Last Round</button>
-        <button class="btn danger" id="resetGame">Reset Game</button>
-      </div>
-    </div>
-
-    <div id="scoreBox" class="card" style="display:none; margin-top:16px">
-      <h2>স্কোরবোর্ড</h2>
-      <div id="winnerBanner" style="display:none; margin-bottom:8px" class="hint"></div>
-      <div id="scores" class="row"></div>
-      <h3 style="margin-top:18px">রাউন্ড ইতিহাস</h3>
-      <div style="overflow:auto">
-        <table id="history">
-          <thead>
-            <tr>
-              <th class="center">#</th>
-              <th>Player</th>
-              <th class="center">Call</th>
-              <th class="center">Eff. Call</th>
-              <th class="center">Tricks</th>
-              <th class="center">Δ Points</th>
-              <th class="center">Total</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
-      <p class="note">Eff. Call = কার্যকর কল (8 হলে 13)। Δ Points = এই রাউন্ডে পাওয়া/কাটা পয়েন্ট।</p>
-    </div>
-
+  <div class="card">
+    <h2>Players</h2>
+    <input id="p1" value="Player 1">
+    <input id="p2" value="Player 2">
+    <input id="p3" value="Player 3">
+    <input id="p4" value="Player 4">
+    <button class="btn" onclick="startGame()">Start Game</button>
   </div>
 
-  <script>
-    const $ = s => document.querySelector(s);
-    const $$ = s => Array.from(document.querySelectorAll(s));
+  <div id="game" style="display:none">
+    <div class="card">
+      <h2>New Round</h2>
+      <table>
+        <tr><th></th><th>Call</th><th>Tricks</th></tr>
+        <tr><td id="n1"></td><td><input id="c1" type="number"></td><td><input id="t1" type="number"></td></tr>
+        <tr><td id="n2"></td><td><input id="c2" type="number"></td><td><input id="t2" type="number"></td></tr>
+        <tr><td id="n3"></td><td><input id="c3" type="number"></td><td><input id="t3" type="number"></td></tr>
+        <tr><td id="n4"></td><td><input id="c4" type="number"></td><td><input id="t4" type="number"></td></tr>
+      </table>
+      <button class="btn" onclick="addRound()">Add Round</button>
+    </div>
 
-    const state = {
-      players:["Player 1","Player 2","Player 3","Player 4"],
-      totals:[0,0,0,0],
-      rounds:[] // {calls:[..], effCalls:[..], tricks:[..], deltas:[..], totals:[..]}
-    };
+    <div class="card">
+      <h2>Scoreboard</h2>
+      <div id="scores"></div>
+      <div id="winner" class="winner"></div>
+      <table id="history">
+        <thead><tr><th>Round</th><th>Player</th><th>Call</th><th>Eff.Call</th><th>Tricks</th><th>Δ</th><th>Total</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
 
-    function updateHeaders(){
-      ["#hP1","#hP2","#hP3","#hP4"].forEach((id, i)=> $(id).textContent = state.players[i]);
+<script>
+let players=[];
+let totals=[0,0,0,0];
+let rounds=[];
+
+function startGame(){
+  players=[p1.value,p2.value,p3.value,p4.value];
+  document.getElementById('n1').innerText=players[0];
+  document.getElementById('n2').innerText=players[1];
+  document.getElementById('n3').innerText=players[2];
+  document.getElementById('n4').innerText=players[3];
+  document.getElementById('game').style.display='block';
+  renderScores();
+}
+
+function addRound(){
+  const calls=[+c1.value||0,+c2.value||0,+c3.value||0,+c4.value||0];
+  const tricks=[+t1.value||0,+t2.value||0,+t3.value||0,+t4.value||0];
+  const sum=tricks.reduce((a,b)=>a+b,0);
+  if(sum!==13){alert('মোট ট্রিক 13 হতে হবে');return;}
+
+  const eff=calls.map(v=> v===8?13:v);
+  const deltas=eff.map((c,i)=>{
+    if(calls[i]===8){
+      // 8 call is special: if player gets at least 8 tricks, reward +13, otherwise -13
+      return tricks[i] >= 8 ? 13 : -13;
+    } else {
+      return tricks[i] >= c ? c : -c;
     }
+  });
 
-    function renderScores(){
-      const box = $('#scores');
-      box.innerHTML = '';
-      const leader = Math.max(...state.totals);
-      state.players.forEach((name,i)=>{
-        const card = document.createElement('div');
-        card.className = 'card col' + (state.totals[i] === leader && leader>0 ? ' leader' : '');
-        card.style.minWidth = '220px';
-        card.innerHTML = `
-          <h3 style="color:var(--accent); margin-top:0">${name}</h3>
-          <p class="hint" style="margin-bottom:6px">মোট পয়েন্ট</p>
-          <div style="font-size:34px; font-weight:800">${state.totals[i]}</div>
-        `;
-        box.appendChild(card);
-      });
+  totals=totals.map((v,i)=>v+deltas[i]);
+  rounds.push({calls,eff,tricks,deltas,totals:[...totals]});
+  renderScores();
+  renderHistory();
 
-      // Winner check (>=30 first across rounds). If tie, show both.
-      const winners = state.totals.map((v,i)=> v>=30 ? i : -1).filter(i=> i>=0);
-      const ban = $('#winnerBanner');
-      if(winners.length){
-        const names = winners.map(i=> state.players[i]).join(', ');
-        ban.style.display = 'block';
-        ban.innerHTML = `<span class="winner">🏆 Winner:</span> ${names} — 30+ পয়েন্টে পৌঁছেছে`;
-      } else {
-        ban.style.display = 'none';
-      }
-    }
+  [c1,c2,c3,c4,t1,t2,t3,t4].forEach(el=>el.value='');
+}
 
-    function addHistoryRow(roundIndex){
-      const r = state.rounds[roundIndex];
-      const tbody = $('#history tbody');
-      // expand into 4 rows (one per player)
-      r.calls.forEach((_, i)=>{
-        const tr = document.createElement('tr');
-        const idx = document.createElement('td'); idx.className='center'; idx.textContent = (roundIndex+1);
-        const name = document.createElement('td'); name.textContent = state.players[i];
-        const call = document.createElement('td'); call.className='center'; call.textContent = r.calls[i];
-        const ecall = document.createElement('td'); ecall.className='center'; ecall.textContent = r.effCalls[i];
-        const trick = document.createElement('td'); trick.className='center'; trick.textContent = r.tricks[i];
-        const delta = document.createElement('td'); delta.className='center'; delta.textContent = (r.deltas[i] >= 0 ? '+' : '') + r.deltas[i];
-        const total = document.createElement('td'); total.className='center'; total.textContent = r.totals[i];
-        tr.append(idx,name,call,ecall,trick,delta,total);
-        tbody.appendChild(tr);
-      })
-    }
+function renderScores(){
+  scores.innerHTML='';
+  players.forEach((n,i)=>{
+    scores.innerHTML+=`<p>${n}: ${totals[i]}</p>`;
+  });
+  const winners=totals.map((v,i)=>v>=30?i:-1).filter(i=>i>=0);
+  winner.innerText=winners.length?`🏆 Winner: ${winners.map(i=>players[i]).join(', ')}`:'';
+}
 
-    function validateTricksSum(tricks){
-      const s = tricks.reduce((a,b)=> a+b, 0);
-      if(s !== 13){
-        alert(`চারজনের মোট ট্রিক ${s}. হওয়ায় রাউন্ড যোগ করা গেল না। মোট 13 হওয়া বাধ্যতামূলক।`);
-        return false;
-      }
-      return true;
-    }
-
-    function computeDeltas(calls, tricks){
-      // 8 → 13 effective call rule; negative calls allowed
-      const eff = calls.map(v=> v === 8 ? 13 : v);
-      const deltas = eff.map((c,i)=> tricks[i] >= Math.abs(c) ? Math.sign(c) * Math.abs(c) : -Math.abs(c));
-      // Explanation: if call is negative (e.g., -2), player is aiming to take <= something? Not fully defined.
-      // For simplicity consistent with user's phrase "কল মাইনাস করা যাবে": treat negative call as a risky bet that still
-      // uses absolute value for requirement and penalty; success gives +(|c|) if tricks >= |c| (same as positive).
-      // If you prefer a different negative-call logic, you can change here.
-      return {eff, deltas};
-    }
-
-    function addRound(){
-      const calls = [$('#c1'),$('#c2'),$('#c3'),$('#c4')].map(i=> parseInt(i.value,10)||0);
-      const tricks = [$('#t1'),$('#t2'),$('#t3'),$('#t4')].map(i=> parseInt(i.value,10)||0);
-
-      if(!validateTricksSum(tricks)) return;
-
-      const {eff, deltas} = computeDeltas(calls, tricks);
-      // apply
-      state.totals = state.totals.map((v,i)=> v + deltas[i]);
-      const snapshotTotals = [...state.totals];
-
-      state.rounds.push({calls, effCalls:eff, tricks, deltas, totals:snapshotTotals});
-      addHistoryRow(state.rounds.length-1);
-      renderScores();
-
-      // Clear inputs for next round
-      [$('#c1'),$('#c2'),$('#c3'),$('#c4')].forEach(i=> i.value = '0');
-      [$('#t1'),$('#t2'),$('#t3'),$('#t4')].forEach(i=> i.value = '0');
-    }
-
-    // Controls
-    $('#startBtn').addEventListener('click', ()=>{
-      state.players = [$('#p1').value.trim()||'Player 1', $('#p2').value.trim()||'Player 2', $('#p3').value.trim()||'Player 3', $('#p4').value.trim()||'Player 4'];
-      updateHeaders();
-      $('#setup').style.display = 'none';
-      $('#game').style.display = 'block';
-      $('#scoreBox').style.display = 'block';
-      renderScores();
+function renderHistory(){
+  const tb=document.querySelector('#history tbody');
+  tb.innerHTML='';
+  rounds.forEach((r,ri)=>{
+    r.calls.forEach((c,i)=>{
+      const row=document.createElement('tr');
+      row.innerHTML=`<td>${ri+1}</td><td>${players[i]}</td><td>${c}</td><td>${r.eff[i]}</td><td>${r.tricks[i]}</td><td>${r.deltas[i]}</td><td>${r.totals[i]}</td>`;
+      tb.appendChild(row);
     });
-
-    $('#addRound').addEventListener('click', addRound);
-    $('#resetInputs').addEventListener('click', ()=>{
-      [$('#c1'),$('#c2'),$('#c3'),$('#c4')].forEach(i=> i.value = '0');
-      [$('#t1'),$('#t2'),$('#t3'),$('#t4')].forEach(i=> i.value = '0');
-    });
-
-    $('#undoBtn').addEventListener('click', ()=>{
-      if(!state.rounds.length) return;
-      state.rounds.pop();
-      // recompute totals & rebuild history
-      state.totals = [0,0,0,0];
-      state.rounds.forEach(r=>{
-        state.totals = state.totals.map((v,i)=> v + r.deltas[i]);
-      });
-      $('#history tbody').innerHTML = '';
-      state.rounds.forEach((_, idx)=> addHistoryRow(idx));
-      renderScores();
-    });
-
-    $('#resetGame').addEventListener('click', ()=>{
-      if(!confirm('সবকিছু রিসেট হবে, নিশ্চিত?')) return;
-      state.players = ["Player 1","Player 2","Player 3","Player 4"];
-      state.totals = [0,0,0,0];
-      state.rounds = [];
-      $('#p1').value = state.players[0];
-      $('#p2').value = state.players[1];
-      $('#p3').value = state.players[2];
-      $('#p4').value = state.players[3];
-      $('#history tbody').innerHTML='';
-      $('#winnerBanner').style.display='none';
-      $('#game').style.display='none';
-      $('#scoreBox').style.display='none';
-      $('#setup').style.display='block';
-    });
-  </script>
+  });
+}
+</script>
 </body>
 </html>
